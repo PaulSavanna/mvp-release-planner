@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_title }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <span class="pill">FastAPI • Rule-based planning engine • SQLite history • Markdown export</span>
+        <h1>{{ app_title }}</h1>
+        <p>
+          Turn a rough product idea into a first-release implementation plan with clear scope,
+          entities, endpoints, success metrics and rollout phases.
+        </p>
+        <div class="status-row">
+          <span class="meta-chip">Default engine: deterministic planning</span>
+          {% if provider_enabled %}
+          <span class="meta-chip success">Provider mode enabled</span>
+          {% else %}
+          <span class="meta-chip">Provider mode disabled</span>
+          {% endif %}
+          <a class="meta-chip link-chip" href="/api/export.md">Export markdown</a>
+        </div>
+      </section>
+
+      <section class="layout">
+        <div class="card">
+          <h2>Describe the product idea</h2>
+          <label class="field-label" for="idea">Product idea</label>
+          <textarea
+            id="idea"
+            placeholder="Example: Internal workspace for triaging launch blockers across support, product and engineering"
+          ></textarea>
+          <div class="row">
+            <button id="generateBtn" type="button">Generate MVP plan</button>
+            <button id="refreshBtn" class="secondary" type="button">Refresh history</button>
+          </div>
+          <p id="formMessage" class="hint" aria-live="polite">
+            Mention audience, workflow and operational constraints for a better plan.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Generated result</h2>
+            <span id="engineBadge" class="meta-chip">No result yet</span>
+          </div>
+          <div id="result" class="result-panel">
+            <div class="empty-state">Your MVP scope will appear here.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card history-card">
+        <div class="history-head">
+          <div>
+            <h2>Recent generations</h2>
+            <p class="hint">Saved in SQLite so previous plans can be revisited and exported.</p>
+          </div>
+        </div>
+        <div id="history" class="history-list"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
